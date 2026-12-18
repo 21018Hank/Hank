@@ -1,63 +1,45 @@
 #include <iostream>
 #include <string>
+#include <map>
 #include <algorithm>
 #include <vector>
 using namespace std;
 
-bool cmp (const pair<int, int>& a, const pair<int, int>& b)
+bool cmp(const pair<int, int>& a, const pair<int, int>& b)
 {
     if (a.second != b.second)
     {
-        if (a.second < b.second)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        return a.second < b.second;
     }
     else
     {
-        if (a.first > b.first)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        return a.first > b.first;
     }
-    
 }
-
 int main()
 {
-    string s="";
+    map<int, int>mp;
+    vector<pair<int, int>>vec;
+    string s;
     while (getline(cin, s))
     {
-        int arr[300] = { 0 }, i, a;
-        vector<pair<int, int>>vec;
         vec.clear();
-        int len = s.length();
-        for (i = 0;i < len;i++)
+        mp.clear();
+        for (int i = 0;i < s.length();i++)
         {
-            a = (unsigned int)s[i];
-            arr[a]++;
+            int x = int(s[i]);
+            mp[x]++;
         }
-        for (i = 0;i <= 256;i++)
+        for (auto it = mp.begin();it != mp.end();it++)
         {
-            if (arr[i] > 0)
-            {
-                vec.push_back({i, arr[i]});
-            }
+            vec.push_back(*it);
         }
         sort(vec.begin(), vec.end(), cmp);
-
         for (auto p : vec)
         {
             cout << p.first << " " << p.second << endl;
         }
+        cout << endl;
     }
     return 0;
 }
