@@ -11,10 +11,7 @@ double degreetrans(double p)
 }
 double chord(double s, double a)
 {
-    double c;
-    c = 2 * s * s - (2 * s * s * cos(a));
-    double ans = sqrt(c);
-    return ans;
+    return 2 * s * sin(a / 2);
 }
 double arc(double s,double a)
 {
@@ -33,6 +30,8 @@ int main()
         {
             a = a / 60;
         }
+        a = fmod(a, 360.0);
+
         if (a > 180)
         {
             a = 360 - a;
