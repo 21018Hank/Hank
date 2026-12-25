@@ -5,12 +5,12 @@ using namespace std;
 int main()
 {
     int n;
-    int s1, s2;
+    long long s1, s2;
     cin >> n;
     for (int i = 0;i < n;i++)
     {
         cin >> s1 >> s2;
-        int ans1, ans2;
+        long long ans1, ans2;
         ans1 = (s1 + s2);
         ans2 = (s1 - s2);
         if (ans1 < 0 || ans2 < 0 || s1 < s2)
