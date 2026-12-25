@@ -23,9 +23,10 @@ int main()
             d.push_front(a);
         }
         long long sum = 0;
-        for (int i = d.size() - 1;i >= 1;i--)//i是次方，d[i]是係數
+
+        for (int i = d.size() - 1; i >= 1; i--)
         {
-            sum += (d[i] * i * pow(x, i - 1));
+            sum = sum * x + (long long)i * d[i];
         }
         cout << sum << endl;
     }
